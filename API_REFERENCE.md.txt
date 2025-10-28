@@ -1,0 +1,27 @@
+
+**File 2: API_REFERENCE.md** - Create new file and paste this:
+```markdown
+# Foundify API Endpoints Reference
+
+## Base URL
+http://localhost:5000/api
+
+## Authentication Endpoints
+- POST /auth/register - User registration
+- POST /auth/login - User login
+
+## Items Endpoints
+- GET /items - Get all items
+- GET /items?type=lost - Get lost items
+- GET /items?type=found - Get found items
+- POST /items/lost - Report lost item
+- POST /items/found - Report found item
+
+## User Endpoints
+- GET /users/profile - Get user profile
+
+## Matches Endpoints
+- GET /matches - Get all matches
+
+## Categories Endpoints
+- GET /categories - Get all categories

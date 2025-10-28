@@ -1,0 +1,32 @@
+# Foundify Database Setup Guide
+
+## Database Connection Details
+- **Host:** localhost
+- **Username:** root
+- **Password:** [leave empty]
+- **Database Name:** foundify
+- **Port:** 3306
+
+## How to Access Database
+1. Start XAMPP Control Panel
+2. Start MySQL service
+3. Click "Shell" button
+4. Run: `mysql -u root foundify`
+
+## Database Structure
+We have 4 main tables:
+- **users** - User accounts
+- **categories** - Item categories
+- **items** - Lost and found items
+- **matches** - Matches between items
+
+## For Backend Developer
+Use this connection string:
+```javascript
+const dbConfig = {
+  host: 'localhost',
+  user: 'root',
+  password: '',
+  database: 'foundify',
+  port: 3306
+};
