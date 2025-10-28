@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foundify - Item Details</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { font-family: 'Poppins', sans-serif; background-color: #b2c0d2; color: #000; margin: 0; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 50px; background: rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+    .logo { font-size: 28px; font-weight: 700; color: #2c3e50; }
+    nav ul { display:flex; list-style:none; }
+    nav li { margin-left:30px; }
+    nav a { text-decoration:none; color:#2c3e50; font-weight:500; font-size:16px; padding:8px 15px; border-radius:5px; }
+    nav a:hover { color:#3498db; background: rgba(52,152,219,.1); }
+    .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    .card { background:#fff; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.1); overflow:hidden; }
+    .media { width:100%; height: 360px; background:#e0e0e0; display:flex; align-items:center; justify-content:center; }
+    .media img { width:100%; height:100%; object-fit:cover; }
+    .content { padding:24px; }
+    .meta { display:flex; gap:12px; flex-wrap:wrap; margin: 8px 0 16px; }
+    .chip { background:#f1f2f6; color:#2c3e50; padding:6px 10px; border-radius:16px; font-size:12px; font-weight:600; }
+    .title { font-size:24px; margin:0 0 8px; color:#2c3e50; }
+    .desc { color:#5a6c7d; line-height:1.6; }
+    .back { display:inline-block; margin-top:16px; color:#3498db; text-decoration:none; font-weight:600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">FOUNDIFY</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="lost-items.html">Lost Items</a></li>
+        <li><a href="found-items.html">Found Items</a></li>
+        <li><a href="report.html">Report Item</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="profile.html">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="media" id="itemMedia"><i class="fas fa-image" style="color:#7f8c8d; font-size:48px;"></i></div>
+      <div class="content">
+        <h1 class="title" id="itemTitle">Loading...</h1>
+        <div class="meta">
+          <span class="chip" id="itemType"></span>
+          <span class="chip" id="itemCategory"></span>
+          <span class="chip" id="itemDate"></span>
+          <span class="chip" id="itemLocation"></span>
+        </div>
+        <p class="desc" id="itemDescription"></p>
+        <a href="#" class="back" id="backLink">← Back</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async function() {
+      initializePage();
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id'), 10);
+      const type = (params.get('type') || '').toLowerCase();
+      const backLink = document.getElementById('backLink');
+      backLink.href = type === 'found' ? 'found-items.html' : 'lost-items.html';
+      if (!id || (type !== 'lost' && type !== 'found')) {
+        document.getElementById('itemTitle').textContent = 'Item not found';
+        return;
+      }
+      try {
+        let data;
+        if (type === 'lost') {
+          data = await fetch(`${Api.baseUrl}/api/lost-items/${id}`).then(r => r.json());
+        } else {
+          data = await fetch(`${Api.baseUrl}/api/found-items/${id}`).then(r => r.json());
+        }
+        const item = data && (data.item);
+        if (!item) throw new Error('Item not found');
+        const title = item.title || 'Item';
+        const category = item.category || '';
+        const desc = item.description || '';
+        const date = item.date_lost || item.date_found || '';
+        const location = item.location_lost || item.location_found || '';
+        const img = item.image_path || '';
+        document.getElementById('itemTitle').textContent = title;
+        document.getElementById('itemType').textContent = type === 'lost' ? 'Lost' : 'Found';
+        document.getElementById('itemCategory').textContent = category ? `Category: ${category}` : '';
+        document.getElementById('itemDate').textContent = date ? new Date(date).toLocaleDateString() : '';
+        document.getElementById('itemLocation').textContent = location ? `Location: ${location}` : '';
+        document.getElementById('itemDescription').textContent = desc;
+        const media = document.getElementById('itemMedia');
+        if (img) {
+          media.innerHTML = `<img src="${Api.resolveImageUrl(img)}" alt="${title}">`;
+        }
+      } catch (e) {
+        document.getElementById('itemTitle').textContent = 'Error loading item';
+      }
+    });
+  </script>
+</body>
+</html>

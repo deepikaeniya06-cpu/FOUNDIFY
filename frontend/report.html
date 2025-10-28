@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundify - Report Item</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #b2c0d2;
+            color: #000;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        nav ul li a:hover {
+            color: #3498db;
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .report-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .report-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .report-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .report-header h1 {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .report-header p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .type-selection {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .type-option {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .type-option:hover {
+            border-color: #3498db;
+        }
+
+        .type-option.selected {
+            border-color: #3498db;
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .type-option i {
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: #3498db;
+        }
+
+        .type-option h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .type-option p {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+
+        .image-upload {
+            border: 2px dashed #e0e0e0;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .image-upload:hover {
+            border-color: #3498db;
+        }
+
+        .image-upload i {
+            font-size: 50px;
+            color: #bdc3c7;
+            margin-bottom: 15px;
+        }
+
+        .image-upload p {
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+
+        .image-upload input {
+            display: none;
+        }
+
+        .image-preview {
+            display: none;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .image-preview img {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 8px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+
+            .type-selection {
+                flex-direction: column;
+            }
+
+            .report-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">FOUNDIFY</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="lost-items.html">Lost Items</a></li>
+                <li><a href="found-items.html">Found Items</a></li>
+                <li><a href="report.html" style="color: #3498db;">Report Item</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="report-container">
+        <div class="report-card">
+            <div class="report-header">
+                <h1>Report Lost or Found Item</h1>
+                <p>Help reunite items with their owners by reporting what you've lost or found</p>
+            </div>
+
+            <div id="alertMessage" class="alert"></div>
+
+            <form id="reportForm">
+                <div class="type-selection">
+                    <div class="type-option" data-type="lost">
+                        <i class="fas fa-search"></i>
+                        <h3>Lost Item</h3>
+                        <p>Report something you've lost</p>
+                    </div>
+                    <div class="type-option" data-type="found">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Found Item</h3>
+                        <p>Report something you've found</p>
+                    </div>
+                </div>
+
+                <input type="hidden" id="itemType" name="itemType" required>
+
+                <div class="form-group">
+                    <label for="itemName">Item Name *</label>
+                    <input type="text" id="itemName" name="itemName" placeholder="e.g., Black Wallet, iPhone 12, Keys" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemCategory">Category *</label>
+                    <select id="itemCategory" name="itemCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="clothing">Clothing & Accessories</option>
+                        <option value="documents">Documents & IDs</option>
+                        <option value="jewelry">Jewelry & Watches</option>
+                        <option value="bags">Bags & Wallets</option>
+                        <option value="keys">Keys</option>
+                        <option value="books">Books & Stationery</option>
+                        <option value="sports">Sports Equipment</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemDescription">Description *</label>
+                    <textarea id="itemDescription" name="itemDescription" placeholder="Describe the item in detail (color, size, brand, distinguishing features, contents, etc.)" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location *</label>
+                    <input type="text" id="location" name="location" placeholder="Where was it lost/found? e.g., Central Park, Main Street, Bus #42" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date *</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactInfo">Contact Information *</label>
+                    <input type="text" id="contactInfo" name="contactInfo" placeholder="Your email or phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Image</label>
+                    <div class="image-upload" id="imageUpload">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload an image of the item</p>
+                        <span style="color: #7f8c8d; font-size: 14px;">(Optional but recommended)</span>
+                        <input type="file" id="itemImage" name="itemImage" accept="image/*">
+                    </div>
+                    <div class="image-preview" id="imagePreview">
+                        <img id="previewImage" src="" alt="Preview">
+                        <p style="margin-top: 10px; color: #7f8c8d;">Click image to change</p>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Report</button>
+            </form>
+        </div>
+    </main>
+    <script src="api.js"></script>
+    <script src="common.js"></script>
+    <script>
+        // Initialize page when loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+        });
+    </script>
+
+    <script>
+        // Backend integration replaces localStorage persistence
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            const currentUser = JSON.parse(localStorage.getItem('foundifyCurrentUser'));
+            
+            if (!currentUser || !currentUser.isLoggedIn) {
+                alert('Please login to report items');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Set today's date as default
+            document.getElementById('date').valueAsDate = new Date();
+
+            // Type selection
+            const typeOptions = document.querySelectorAll('.type-option');
+            const itemTypeInput = document.getElementById('itemType');
+
+            typeOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    typeOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    itemTypeInput.value = this.getAttribute('data-type');
+                });
+            });
+
+            // Image upload and preview
+            const imageUpload = document.getElementById('imageUpload');
+            const itemImage = document.getElementById('itemImage');
+            const imagePreview = document.getElementById('imagePreview');
+            const previewImage = document.getElementById('previewImage');
+
+            imageUpload.addEventListener('click', function() {
+                itemImage.click();
+            });
+
+            imagePreview.addEventListener('click', function() {
+                itemImage.click();
+            });
+
+            itemImage.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewImage.src = e.target.result;
+                        imagePreview.style.display = 'block';
+                        imageUpload.style.display = 'none';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Form submission -> POST to backend
+            document.getElementById('reportForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                // Validate type selection
+                if (!itemTypeInput.value) {
+                    showAlert('Please select whether you are reporting a lost or found item', 'error');
+                    return;
+                }
+
+                // Get form data
+                const formData = {
+                    type: itemTypeInput.value,
+                    name: document.getElementById('itemName').value.trim(),
+                    category: document.getElementById('itemCategory').value,
+                    description: document.getElementById('itemDescription').value.trim(),
+                    location: document.getElementById('location').value.trim(),
+                    date: document.getElementById('date').value,
+                    contact: document.getElementById('contactInfo').value.trim(),
+                    image: previewImage.src || '',
+                };
+
+                // Validate required fields
+                if (!formData.name || !formData.category || !formData.description || !formData.location || !formData.contact) {
+                    showAlert('Please fill in all required fields', 'error');
+                    return;
+                }
+
+                // Send to backend
+                try {
+                    const payload = {
+                        user_id: currentUser.id,
+                        name: formData.name,
+                        description: formData.description,
+                        category: formData.category,
+                        location: formData.location,
+                        date: formData.date,
+                        image: formData.image,
+                    };
+                    if (formData.type === 'lost') {
+                        await window.Api.createLostItem(payload);
+                    } else {
+                        await window.Api.createFoundItem(payload);
+                    }
+                    showAlert('Item reported successfully! It will now appear in the ' + formData.type + ' items page.', 'success');
+                    // Reset form after short delay
+                    setTimeout(() => {
+                        document.getElementById('reportForm').reset();
+                        typeOptions.forEach(opt => opt.classList.remove('selected'));
+                        itemTypeInput.value = '';
+                        imagePreview.style.display = 'none';
+                        imageUpload.style.display = 'block';
+                        previewImage.src = '';
+                        document.getElementById('date').valueAsDate = new Date();
+                    }, 800);
+                } catch (err) {
+                    const msg = (err && err.message) || 'Failed to report item';
+                    showAlert(msg, 'error');
+                }
+            });
+
+            function showAlert(message, type) {
+                const alert = document.getElementById('alertMessage');
+                alert.textContent = message;
+                alert.className = 'alert';
+                
+                if (type === 'success') {
+                    alert.classList.add('alert-success');
+                } else if (type === 'error') {
+                    alert.classList.add('alert-error');
+                }
+                
+                alert.style.display = 'block';
+                
+                setTimeout(() => {
+                    alert.style.display = 'none';
+                }, 5000);
+            }
+        });
+    </script>
+    
+</body>
+</html>
