@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundify - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        nav ul li a:hover {
+            color: #3498db;
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .home-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: calc(100vh - 80px);
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 60px 40px 40px;
+        }
+
+        .home-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: white;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .home-content p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            color: white;
+            max-width: 600px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .auth-section {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            margin: 30px 0;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .auth-section h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #3498db;
+        }
+
+        .auth-section p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .auth-btn {
+            display: inline-block;
+            padding: 15px 35px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 18px;
+            text-decoration: none;
+            transition: all 0.3s;
+            min-width: 160px;
+            text-align: center;
+        }
+
+        .login-btn {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .login-btn:hover {
+            background-color: white;
+            color: #2c3e50;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .signup-btn {
+            background-color: #3498db;
+            color: white;
+            border: 2px solid #3498db;
+        }
+
+        .signup-btn:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .report-section {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            margin: 30px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .report-section h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .report-section p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .report-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #2ecc71;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            border: 2px solid #2ecc71;
+        }
+
+        .report-btn:hover {
+            background-color: #27ae60;
+            border-color: #27ae60;
+            transform: translateY(-2px);
+        }
+
+        .report-btn.locked {
+            background-color: #95a5a6;
+            border-color: #95a5a6;
+            cursor: not-allowed;
+            position: relative;
+        }
+
+        .report-btn.locked:hover {
+            background-color: #7f8c8d;
+            border-color: #7f8c8d;
+            transform: none;
+        }
+
+        .locked-tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2c3e50;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            white-space: nowrap;
+            margin-bottom: 10px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .locked-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #2c3e50;
+        }
+
+        .report-btn.locked:hover .locked-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+
+        .feature-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 25px;
+            width: 250px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                position: relative;
+            }
+
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+
+            main {
+                margin-top: 0;
+            }
+
+            .home-content {
+                min-height: 100vh;
+                padding: 100px 20px 40px;
+            }
+
+            .auth-section {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .auth-btn {
+                padding: 12px 25px;
+                min-width: 140px;
+            }
+
+            .features {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+
+            .feature-card {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .report-section {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            .home-content h1 {
+                font-size: 36px;
+            }
+
+            .home-content p {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .home-content {
+                padding: 80px 15px 30px;
+            }
+
+            .home-content h1 {
+                font-size: 32px;
+            }
+
+            .home-content p {
+                font-size: 16px;
+            }
+
+            .auth-section h3 {
+                font-size: 24px;
+            }
+
+            .auth-btn {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">FOUNDIFY</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="lost-items.html">Lost Items</a></li>
+                <li><a href="found-items.html">Found Items</a></li>
+                <li><a href="report.html">Report Item</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="home-content">
+            <h1>Find What You've Lost, Return What You've Found</h1>
+            <p>Foundify connects people who have lost items with those who have found them. Join our community to reunite belongings with their owners.</p>
+            
+            <div class="auth-section">
+                <h3>Join Our Community</h3>
+                <p>Sign in to your account or create a new one to start reporting and finding lost items.</p>
+                <div class="auth-buttons">
+                    <a href="login.html" class="auth-btn login-btn">Login</a>
+                    <a href="login.html" class="auth-btn signup-btn">Sign Up</a>
+                </div>
+            </div>
+
+            <div class="report-section">
+                <h3><i class="fas fa-lock" id="lockIcon"></i> Report Items</h3>
+                <p id="reportMessage">Create an account or login to report lost or found items and help our community.</p>
+                <a href="#" class="report-btn" id="reportButton">
+                    Report an Item
+                    <span class="locked-tooltip">Please login to report items</span>
+                </a>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Search Items</h3>
+                    <p>Browse through lost and found items in your area with our powerful search tools.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Get Notified</h3>
+                    <p>Receive alerts when items matching your description are reported as found.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Platform</h3>
+                    <p>Your privacy and security are our top priorities. Report items with confidence.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="api.js"></script>
+<script src="common.js"></script>
+<script>
+    // Initialize page when loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        initializePage();
+ });
+</script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('foundifyCurrentUser'));
+            const authSection = document.querySelector('.auth-section');
+            const reportButton = document.getElementById('reportButton');
+            const lockIcon = document.getElementById('lockIcon');
+            const reportMessage = document.getElementById('reportMessage');
+
+            if (currentUser && currentUser.isLoggedIn) {
+                // User is logged in - hide auth section and enable report button
+                authSection.style.display = 'none';
+                
+                // Enable report button
+                reportButton.classList.remove('locked');
+                reportButton.href = 'report.html';
+                lockIcon.className = 'fas fa-check-circle';
+                reportMessage.textContent = 'You can now report lost or found items to help our community.';
+                
+                // Update tooltip
+                const tooltip = reportButton.querySelector('.locked-tooltip');
+                tooltip.textContent = 'Click to report an item';
+            } else {
+                // User is not logged in
+                reportButton.classList.add('locked');
+                reportButton.href = 'login.html';
+                
+                // Add click handler for locked button
+                reportButton.addEventListener('click', function(e) {
+                    if (this.classList.contains('locked')) {
+                        e.preventDefault();
+                        window.location.href = 'login.html';
+                    }
+                });
+            }
+        });
+    </script>
+    <script src="api.js"></script>
+     <script src="common.js"></script>
+</body>
+</html>
+

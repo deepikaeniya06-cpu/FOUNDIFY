@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundify - Lost Items</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #b2c0d2;
+            color: #000;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        nav ul li a:hover {
+            color: #3498db;
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .page-content {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .search-container {
+            display: flex;
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+            font-size: 16px;
+        }
+
+        .search-button {
+            padding: 12px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .items-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .item-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .item-image {
+            height: 200px;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f8c8d;
+        }
+
+        .item-details {
+            padding: 15px;
+        }
+
+        .item-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .item-description {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .item-type {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .lost {
+            background-color: #ffeaa7;
+            color: #d35400;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">FOUNDIFY</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="lost-items.html">Lost Items</a></li>
+                <li><a href="found-items.html">Found Items</a></li>
+                <li><a href="report.html">Report Item</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-content">
+            <h1>Lost Items</h1>
+            <p>Browse through items reported as lost by our community members.</p>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search for lost items...">
+                <button class="search-button">Search</button>
+            </div>
+            
+            <div class="items-container">
+                <div class="item-card">
+                    <div class="item-image">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="item-details">
+                        <div class="item-name">Black Wallet</div>
+                        <div class="item-description">Lost near Central Park. Contains ID and credit cards.</div>
+                        <span class="item-type lost">Lost</span>
+                    </div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-image">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="item-details">
+                        <div class="item-name">iPhone 12</div>
+                        <div class="item-description">Lost in a taxi. Black case with a cracked screen.</div>
+                        <span class="item-type lost">Lost</span>
+                    </div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-image">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="item-details">
+                        <div class="item-name">Gold Ring</div>
+                        <div class="item-description">Lost at the beach. Engraved with initials "JD".</div>
+                        <span class="item-type lost">Lost</span>
+                    </div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-image">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="item-details">
+                        <div class="item-name">Keys</div>
+                        <div class="item-description">Set of 5 keys with a blue keychain.</div>
+                        <span class="item-type lost">Lost</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="api.js"></script>
+<script src="common.js"></script>
+<script>
+    // Initialize page when loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        initializePage();
+});
+</script>
+
+<script>
+    // Data handling functions
+    const FoundifyData = {
+        getAllItems: function() {
+            const items = JSON.parse(localStorage.getItem('foundifyItems')) || [];
+            console.log('All items from storage:', items);
+            return items;
+        },
+        getItemsByType: function(type) {
+            const items = this.getAllItems();
+            return items.filter(item => item.type === type);
+        },
+        searchItems: function(items, searchTerm) {
+            if (!searchTerm) return items;
+            return items.filter(item => 
+                item.name.toLowerCase().includes(searchTerm) ||
+                item.description.toLowerCase().includes(searchTerm) ||
+                item.location.toLowerCase().includes(searchTerm) ||
+                item.category.toLowerCase().includes(searchTerm)
+            );
+        },
+        formatDate: function(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        },
+        getItemIcon: function(category) {
+            const icons = {
+                'electronics': 'mobile-alt',
+                'clothing': 'tshirt',
+                'documents': 'file-alt',
+                'jewelry': 'gem',
+                'bags': 'briefcase',
+                'keys': 'key',
+                'books': 'book',
+                'sports': 'basketball-ball',
+                'other': 'question-circle'
+            };
+            return icons[category] || icons.other;
+        },
+        formatCategory: function(category) {
+            return category.charAt(0).toUpperCase() + category.slice(1);
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Lost items page loaded');
+        
+        // Get ONLY user-reported lost items (no sample data)
+        const lostItems = FoundifyData.getItemsByType('lost');
+        console.log('User-reported lost items:', lostItems);
+        
+        // Display lost items
+        const itemsContainer = document.querySelector('.items-container');
+        
+        if (!itemsContainer) {
+            console.error('Items container not found!');
+            return;
+        }
+
+        if (lostItems.length === 0) {
+            itemsContainer.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-search"></i>
+                    <h3>No Lost Items Reported Yet</h3>
+                    <p>Be the first to report a lost item and help others find their belongings.</p>
+                    <a href="report.html" class="btn">Report Lost Item</a>
+                </div>
+            `;
+        } else {
+            itemsContainer.innerHTML = lostItems.map(item => `
+                <div class="item-card">
+                    <div class="item-image">
+                        ${item.image ? 
+                            `<img src="${item.image}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">` :
+                            `<i class="fas fa-${FoundifyData.getItemIcon(item.category)}"></i>`
+                        }
+                    </div>
+                    <div class="item-details">
+                        <div class="item-header">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-date">${FoundifyData.formatDate(item.date)}</div>
+                        </div>
+                        <div class="item-category">${FoundifyData.formatCategory(item.category)}</div>
+                        <div class="item-description">${item.description}</div>
+                        <div class="item-location">
+                            <i class="fas fa-map-marker-alt"></i> ${item.location}
+                        </div>
+                        <div class="item-footer">
+                            <span class="item-type lost">Lost</span>
+                            <span class="item-contact">Contact: ${item.contact}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Search functionality
+        const searchButton = document.querySelector('.search-button');
+        const searchInput = document.querySelector('.search-input');
+        
+        if (searchButton && searchInput) {
+            searchButton.addEventListener('click', function() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                const filteredItems = FoundifyData.searchItems(lostItems, searchTerm);
+                
+                if (filteredItems.length === 0) {
+                    itemsContainer.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-search"></i>
+                            <h3>No Items Found</h3>
+                            <p>No lost items match your search criteria.</p>
+                        </div>
+                    `;
+                } else {
+                    itemsContainer.innerHTML = filteredItems.map(item => `
+                        <div class="item-card">
+                            <div class="item-image">
+                                ${item.image ? 
+                                    `<img src="${item.image}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">` :
+                                    `<i class="fas fa-${FoundifyData.getItemIcon(item.category)}"></i>`
+                                }
+                            </div>
+                            <div class="item-details">
+                                <div class="item-header">
+                                    <div class="item-name">${item.name}</div>
+                                    <div class="item-date">${FoundifyData.formatDate(item.date)}</div>
+                                </div>
+                                <div class="item-category">${FoundifyData.formatCategory(item.category)}</div>
+                                <div class="item-description">${item.description}</div>
+                                <div class="item-location">
+                                    <i class="fas fa-map-marker-alt"></i> ${item.location}
+                                </div>
+                                <div class="item-footer">
+                                    <span class="item-type lost">Lost</span>
+                                    <span class="item-contact">Contact: ${item.contact}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            });
+
+            // Also search on Enter key
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchButton.click();
+                }
+            });
+        }
+    });
+</script>
+<script src="api.js"></script>
+ <script src="common.js"></script>
+</body>
+</html>
